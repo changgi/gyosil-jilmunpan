@@ -1,7 +1,7 @@
 # EVIDENCE — 교실 질문판 (gyosil-jilmunpan) 8호
 
 > 2026-12-29 실측 증빙. 모든 수치는 직접 돌려 얻은 값이며, 재현 명령을 함께 적는다.
-> 저장소: https://github.com/changgi/gyosil-jilmunpan (라이브·CI 값은 배포 후 갱신)
+> 저장소: https://github.com/changgi/gyosil-jilmunpan · 라이브: https://changgi.github.io/gyosil-jilmunpan/
 
 ## 1. 한눈에
 
@@ -10,12 +10,15 @@
 | 벤치마크 (합성 질문 200개 · 44묶음 · 8갈래 · 30회 반복) | 분류 정확도 **0.995**(단순 규칙 0.425) · 묶기 쌍별 F1 **0.700** · 묶음 78(정답 44) · **90분 → 3분 (30배)** · 분석 중앙 **57.225ms** · p95 **58.748ms** | `BENCHMARK_REPORT.md` · `reports/benchmark.json` · `node scripts/benchmark.mjs --gate --no-write` |
 | 게이트 | **10 / 10** 통과 | `node scripts/benchmark.mjs --gate` |
 | 단위 시험 | **29 / 29** 통과 | `node --test tests/*.test.mjs` |
-| 화면 E2E (Chromium) | 로컬 **48 / 48** 통과 | `python3 tests/e2e_ui.py --base …` · `docs/screenshots/e2e-results.json` |
+| 화면 E2E (Chromium) | 로컬 **48 / 48** · 라이브 **48 / 48** 통과 | `python3 tests/e2e_ui.py --base …` · `docs/screenshots/e2e-results.json` · `e2e-results-live.json` |
 | `agentic-repo-standard` lint | **PASS 100.0 / 100** (RS-1~RS-10 전부) | `docs/verify-lint.json` |
 | `agentic-repo-standard` run | **PASS** · 체크 7/7 · 기동 228ms (`ready_ms` 한도 1500) | `docs/verify-report.json` · `.verify/` |
 | 문서-수치 대조 | **68 / 68** 통과 · 어긋남 0 | `python3 scripts/verify_doc_sync.py --gate` |
 | AI 티 정적 스캔 (`slop_scan.py`) | 파일 9 · **fail 0 · warn 0 · info 0** | `python3 …/ui-craft-harness/scripts/slop_scan.py check --path .` |
 | UI Craft 감사 (`audit_ui_craft.py`, 로컬) | **100.0 A+** · core 6/6 · extended 9/9 · release gate ok | `docs/ui-craft-local.json` |
+| UI Craft 감사 (`audit_ui_craft.py`, 라이브) | **100.0 A+** · core 6/6 · extended 9/9 · release gate ok | `docs/ui-craft-live.json` |
+| GitHub Actions CI | **success** — run `52472344093` (커밋 `94a9bcf`) | https://github.com/changgi/gyosil-jilmunpan/actions/runs/52472344093 |
+| GitHub Pages | **success** — pages build `52472407637` · 라이브 `/` **200** · `/app/app.js` 200 · og-cover 200 | https://changgi.github.io/gyosil-jilmunpan/ |
 
 ## 2. 벤치마크 실측 (30회 반복 · 외부 호출 0)
 
@@ -46,3 +49,4 @@
 | `08-top10-390.png` | 390px 좁은 화면 — 가로 넘침 0 |
 | `og-cover.png` | 1200×630 공유 카드(og:image) |
 | `e2e-results.json` | 로컬 E2E 48검사 원시 결과 |
+| `e2e-results-live.json` | 라이브 E2E 48검사 원시 결과 — 48/48 통과 |

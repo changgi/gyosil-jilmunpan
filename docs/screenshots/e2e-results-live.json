@@ -1,0 +1,247 @@
+{
+  "base": "https://changgi.github.io/gyosil-jilmunpan",
+  "results": [
+    {
+      "ok": true,
+      "name": "단일 h1",
+      "detail": "h1=1"
+    },
+    {
+      "ok": true,
+      "name": "콘솔 오류 없음",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "질문 200개 · 갈래 8개 로드",
+      "detail": "{\"total\": 200, \"clusters\": 78, \"categories\": 8, \"accuracy\": 0.995, \"f1\": 0.7, \"gate\": true, \"memoCount\": 0, \"askCount\": 0, \"qrReady\": true}"
+    },
+    {
+      "ok": true,
+      "name": "정확도 0.995 · 묶기 F1 0.70",
+      "detail": "0.995 / 0.7"
+    },
+    {
+      "ok": true,
+      "name": "벤치마크 게이트 통과",
+      "detail": "True"
+    },
+    {
+      "ok": true,
+      "name": "QR 생성기(qrcode) 로드",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "질문 입력창에 샘플 200줄",
+      "detail": "200"
+    },
+    {
+      "ok": true,
+      "name": "줄 수 표시 200줄",
+      "detail": "200줄"
+    },
+    {
+      "ok": true,
+      "name": "요약: 질문 200개 → 78개 묶음",
+      "detail": "질문 200개 → 78개 묶음 · 유형 8개 · 비슷한 질문으로 묶인 질문 165개(83%) · 상위 10개가 32% 차지 · 분석 60.3ms"
+    },
+    {
+      "ok": true,
+      "name": "유형별 막대 8줄",
+      "detail": "8"
+    },
+    {
+      "ok": true,
+      "name": "상위 10개 카드 10장",
+      "detail": "10"
+    },
+    {
+      "ok": true,
+      "name": "1위 묶음 8건",
+      "detail": "1/8건"
+    },
+    {
+      "ok": true,
+      "name": "카드마다 대표 질문",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "유사도 기준 0.25 표시",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "같이 묶인 질문 접기 목록",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "메모 자동 저장 표시",
+      "detail": "저장됨 — 메모 1개"
+    },
+    {
+      "ok": true,
+      "name": "새로고침 뒤 메모 유지(localStorage)",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "답변 메모 모아 보기",
+      "detail": "[1] (8건 · 과제·평가) 과제 제출은 어디로 하나요?     메모: 과제는 LMS 과제함에 업로드, 마"
+    },
+    {
+      "ok": true,
+      "name": "메모 모아 보기 닫기",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "4개 붙여넣기 → 2개 묶음",
+      "detail": "질문 4개 → 2개 묶음 · 유형 1개 · 비슷한 질문으로 묶인 질문 4개(100%) · 상위 10개가 100% 차지 · 분석"
+    },
+    {
+      "ok": true,
+      "name": "카드 2장",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "두 묶음 모두 2건",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "샘플 200개 다시 채우기",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "비우기 → 안내 문구",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "QR 캔버스 그림",
+      "detail": "width=305"
+    },
+    {
+      "ok": true,
+      "name": "기본 QR 주소에 #ask",
+      "detail": "https://changgi.github.io/gyosil-jilmunpan/#ask"
+    },
+    {
+      "ok": true,
+      "name": "QR 주소 안내 문구",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "백엔드 없는 로컬 시연 명시",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "QR 주소 바꾸면 다시 그리기",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "주소 열어 보기 링크 갱신",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "질문 입력 → 목록 1개",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "저장된 질문 1개 표시",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "입력 질문을 질문판으로 보내기 → 분석",
+      "detail": "질문 1개 → 1개 묶음 · 유형 1개 · 비슷한 질문으로 묶인 질문 0개(0%) · 상위 10개가 100%"
+    },
+    {
+      "ok": true,
+      "name": "질문판 입력창에 반영",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "before/after 표 2행",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "분류 0.995 vs 0.425 · 묶기 F1 0.700",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "90분 → 3분 · 30배",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "내부 시나리오 실측 명시",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "유형별 표 8행",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "유사도 민감도 표 6행",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "상위 10개 표 10행",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "게이트 10/10 통과",
+      "detail": "10"
+    },
+    {
+      "ok": true,
+      "name": "만든 과정 단락",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "한계·면책 렌더",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "390px 가로 넘침 없음",
+      "detail": "{\"sw\": 390, \"cw\": 390}"
+    },
+    {
+      "ok": true,
+      "name": "1440px 가로 넘침 없음",
+      "detail": "{\"sw\": 1440, \"cw\": 1440}"
+    },
+    {
+      "ok": true,
+      "name": "전체 흐름 콘솔 오류 없음",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "name": "끝까지 h1 하나",
+      "detail": ""
+    }
+  ],
+  "passed": 48,
+  "total": 48
+}
