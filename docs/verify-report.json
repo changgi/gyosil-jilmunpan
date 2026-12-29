@@ -1,0 +1,116 @@
+{
+  "schema": "verify-report.v1",
+  "project": "/workspace/repos/gyosil-jilmunpan",
+  "name": "gyosil-jilmunpan",
+  "stack": "other",
+  "started_at": "2026-12-29T16:21:41",
+  "build": [
+    {
+      "command": "node --check data/questions.js && node --check engine/classify.js && node --check engine/analyze.js && node --check engine/baseline.js && node --check app/app.js && node --check server/server.mjs",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.637,
+      "timed_out": false,
+      "ok": true
+    }
+  ],
+  "launch": {
+    "command": "HOST=127.0.0.1 PORT=8787 node server/server.mjs",
+    "health_url": "http://127.0.0.1:8787/api/health",
+    "ready": true,
+    "ready_ms": 228,
+    "last_error": null
+  },
+  "checks": [
+    {
+      "command": "curl -s http://127.0.0.1:8787/api/health",
+      "exit_code": 0,
+      "stdout": "{\"ok\":true,\"service\":\"gyosil-jilmunpan\",\"version\":\"1.0.0\",\"questions\":200,\"threshold\":0.25}",
+      "stderr": "",
+      "seconds": 0.015,
+      "timed_out": false,
+      "name": "health-ok",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8787/",
+      "exit_code": 0,
+      "stdout": "200",
+      "stderr": "",
+      "seconds": 0.007,
+      "timed_out": false,
+      "name": "index-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:8787/app/app.js",
+      "exit_code": 0,
+      "stdout": "200",
+      "stderr": "",
+      "seconds": 0.005,
+      "timed_out": false,
+      "name": "app-js-200",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "curl -s -X POST http://127.0.0.1:8787/api/analyze -H 'content-type: application/json' -d '{\"text\":\"다음 강의는 언제인가요?\\n다음 강의 일정 알려주세요.\\n휴식 시간 언제인가요?\\n휴식 시간 몇 시부터인가요?\"}'",
+      "exit_code": 0,
+      "stdout": "{\"total\":4,\"clusterCount\":2,\"duplicateQuestions\":4,\"top10Size\":4,\"top10Share\":1,\"byCategory\":{\"sched\":4,\"assess\":0,\"concept\":0,\"case\":0,\"material\":0,\"career\":0,\"admin\":0,\"etc\":0},\"latencyMs\":0.6221810000000119,\"top10\":[{\"rank\":1,\"size\":2,\"category\":\"sched\",\"rep\":\"다음 강의는 언제인가요?\"},{\"rank\":2,\"size\":2,\"category\":\"sched\",\"rep\":\"휴식 시간 언제인가요?\"}]}",
+      "stderr": "",
+      "seconds": 0.008,
+      "timed_out": false,
+      "name": "analyze-api",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "node --test tests/*.test.mjs",
+      "exit_code": 0,
+      "stdout": "TAP version 13\n# Subtest: 질문은 200개이고 문장이 모두 다르다\nok 1 - 질문은 200개이고 문장이 모두 다르다\n  ---\n  duration_ms: 0.567061\n  ...\n# Subtest: 정답 묶음은 44개 · 갈래는 8개\nok 2 - 정답 묶음은 44개 · 갈래는 8개\n  ---\n  duration_ms: 0.59781\n  ...\n# Subtest: 갈래별 질문 수 합이 200이다\nok 3 - 갈래별 질문 수 합이 200이다\n  ---\n  duration_ms: 0.090581\n  ...\n# Subtest: 모든 질문에 갈래·묶음 라벨이 있다\nok 4 - 모든 질문에 갈래·묶음 라벨이 있다\n  ---\n  duration_ms: 0.14373\n  ...\n# Subtest: SAMPLE_TEXT 는 200줄이다\nok 5 - SAMPLE_TEXT 는 200줄이다\n  ---\n  duration_ms: 0.10012\n  ...\n# Subtest: splitQuestions: 빈 줄을 버리고 번호·글머리표를 뗀다\nok 6 - splitQuestions: 빈 줄을 버리고 번호·글머리표를 뗀다\n  ---\n  duration_ms: 0.511701\n  ...\n# Subtest: normalize: 소문자·기호 제거\nok 7 - normalize: 소문자·기호 제거\n  ---\n  duration_ms: 0.17746\n  ...\n# Subtest: classify: 대표 질문 8갈래\nok 8 - classify: 대표 질문 8갈래\n  ---\n  duration_ms: 0.338421\n  ...\n# Subtest: classify: 키워드가 없으면 기타(etc) 로 떨어진다\nok 9 - classify: 키워드가 없으면 기타(etc) 로 떨어진다\n  ---\n  duration_ms: 0.20669\n  ...\n# Subtest: classify: 맞은 키워드를 함께 돌려준다\nok 10 - classify: 맞은 키워드를 함께 돌려준다\n  ---\n  duration_ms: 0.24117\n  ...\n# Subtest: 분류 사전: 8갈래 모두 키워드가 있다\nok 11 - 분류 사전: 8갈래 모두 키워드가 있다\n  ---\n  duration_ms: 0.09795\n  ...\n# Subtest: 코퍼스 200개 분류 정확도 ≥ 0.95\nok 12 - 코퍼스 200개 분류 정확도 ≥ 0.95\n  ---\n  duration_ms: 22.301423\n  ...\n# Subtest: tokensOf: 질문 상투어를 뺀다\nok 13 - tokensOf: 질문 상투어를 뺀다\n  ---\n  duration_ms: 0.22033\n  ...\n# Subtest: similarity: 같은 문장은 1, 다른 주제는 낮다\nok 14 - similarity: 같은 문장은 1, 다른 주제는 낮다\n  ---\n  duration_ms: 0.222781\n  ...\n# Subtest: clusterQuestions: 비슷한 질문은 묶고 다른 질문은 나눈다\nok 15 - clusterQuestions: 비슷한 질문은 묶고 다른 질문은 나눈다\n  ---\n  duration_ms: 0.976801\n  ...\n# Subtest: analyze: 상위 10개는 크기 내림차순이고 순위가 1부터 이어진다\nok 16 - analyze: 상위 10개는 크기 내림차순이고 순위가 1부터 이어진다\n  ---\n  duration_ms: 85.328277\n  ...\n# Subtest: analyze: 코퍼스 200개 — 묶음 78 · 묶인 질문 165 · 상위 10개 32%\nok 17 - analyze: 코퍼스 200개 — 묶음 78 · 묶인 질문 165 · 상위 10개 32%\n  ---\n  duration_ms: 57.304956\n  ...\n# Subtest: analyze: 유형별 합이 전체와 같다\nok 18 - analyze: 유형별 합이 전체와 같다\n  ---\n  duration_ms: 56.930265\n  ...\n# Subtest: analyze: 빈 입력은 빈 결과\nok 19 - analyze: 빈 입력은 빈 결과\n  ---\n  duration_ms: 0.11107\n  ...\n# Subtest: analyze: 기준(threshold)을 올리면 묶음이 늘어난다\nok 20 - analyze: 기준(threshold)을 올리면 묶음이 늘어난다\n  ---\n  duration_ms: 172.408897\n  ...\n# Subtest: analyze: 묶음 순도(purity)와 대표 질문\nok 21 - analyze: 묶음 순도(purity)와 대표 질문\n  ---\n  duration_ms: 0.22739\n  ...\n# Subtest: evaluateClassification: 완벽한 예측은 정확도 1\nok 22 - evaluateClassification: 완벽한 예측은 정확도 1\n  ---\n  duration_ms: 0.200071\n  ...\n# Subtest: evaluateClustering: 정답 묶음 그대로면 F1 1\nok 23 - evaluateClustering: 정답 묶음 그대로면 F1 1\n  ---\n  duration_ms: 1.385382\n  ...\n# Subtest: evaluateClustering: 전부 따로면 F1 0\nok 24 - evaluateClustering: 전부 따로면 F1 0\n  ---\n  duration_ms: 0.885081\n  ...\n# Subtest: 앱 묶기 F1 ≥ 0.65 · 단순 규칙(0)보다 높다\nok 25 - 앱 묶기 F1 ≥ 0.65 · 단순 규칙(0)보다 높다\n  ---\n  duration_ms: 61.138261\n  ...\n# Subtest: 단순 규칙 분류: 첫 키워드 하나만 본다\nok 26 - 단순 규칙 분류: 첫 키워드 하나만 본다\n  ---\n  duration_ms: 0.591901\n  ...\n# Subtest: 단순 규칙 묶기: 글자가 똑같을 때만 묶는다\nok 27 - 단순 규칙 묶기: 글자가 똑같을 때만 묶는다\n  ---\n  duration_ms: 0.07055\n  ...\n# Subtest: 시간 모델: 수작업 90분 → 앱 3분, 30배\nok 28 - 시간 모델: 수작업 90분 → 앱 3분, 30배\n  ---\n  duration_ms: 0.05542\n  ...\n# Subtest: 기준과 버전 상수\nok 29 - 기준과 버전 상수\n  ---\n  duration_ms: 0.04133\n  ...\n1..29\n# tests 29\n# suites 0\n# pass 29\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 507.437596\n",
+      "stderr": "",
+      "seconds": 0.531,
+      "timed_out": false,
+      "name": "unit-tests",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "node scripts/benchmark.mjs --gate --no-write",
+      "exit_code": 0,
+      "stdout": "\nbenchmark repeat 30 (--no-write: reports/ 그대로)\nPASS  질문 200개\nPASS  정답 묶음 44개 · 갈래 8개\nPASS  앱 분류 정확도 ≥ 0.95\nPASS  단순 규칙 정확도보다 +0.25 이상\nPASS  앱 묶기 쌍별 F1 ≥ 0.65\nPASS  단순 규칙 묶기(완전 일치)보다 높음\nPASS  상위 10개 합계 ≥ 질문의 25%\nPASS  상위 10개 순도 ≥ 0.80\nPASS  분석 지연 중앙 < 200ms\nPASS  시간 모델 90분 → 3분\nPASS\n",
+      "stderr": "",
+      "seconds": 2.197,
+      "timed_out": false,
+      "name": "benchmark-gate",
+      "ok": true,
+      "why": "ok"
+    },
+    {
+      "command": "python3 scripts/verify_doc_sync.py --gate",
+      "exit_code": 0,
+      "stdout": "문서-수치 대조: 68/68 통과 · 어긋남 0\n",
+      "stderr": "",
+      "seconds": 0.033,
+      "timed_out": false,
+      "name": "doc-sync",
+      "ok": true,
+      "why": "ok"
+    }
+  ],
+  "budgets": {
+    "ready_ms": {
+      "limit": 1500,
+      "measured": 228,
+      "ok": true
+    }
+  },
+  "unmeasured_budgets": [
+    "ci_p90_minutes"
+  ],
+  "verdict": "PASS",
+  "seconds": 3.66
+}
