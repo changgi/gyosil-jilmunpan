@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — gyosil-jilmunpan. 게이트는 질문 분류·묶기 엔진 단위 시험(tests/analyze.test.mjs — 8갈래 분류 정확도·유사도·묶음 F1).",
+  "root": "..",
+  "timeout": 180,
+  "cases": [
+    {
+      "id": "clean-tests",
+      "why": "망가뜨리지 않은 상태에서 단위 시험 29개가 초록인가",
+      "mutations": [],
+      "gate": "node --test",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "threshold-changed",
+      "why": "묶기 기준(THRESHOLD)을 0.25 → 0.99 로 바꾸면(묶음 78·묶인 질문 165 붕괴) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/classify.js",
+          "find": "export const THRESHOLD = 0.25;",
+          "replace": "export const THRESHOLD = 0.99;"
+        }
+      ],
+      "gate": "node --test",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "similarity-identical-zero",
+      "why": "같은 문장의 유사도를 1 대신 0으로 돌려주면 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/classify.js",
+          "find": "  if (ca === cb) return 1;",
+          "replace": "  if (ca === cb) return 0;"
+        }
+      ],
+      "gate": "node --test",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "keyword-hits-off",
+      "why": "키워드 가중치 적중을 끄면(200개 분류 정확도 0) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "engine/classify.js",
+          "find": "      if (t.includes(kw)) { s += w; h.push(kw); }",
+          "replace": "      if (false) { s += w; h.push(kw); }"
+        }
+      ],
+      "gate": "node --test",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}
